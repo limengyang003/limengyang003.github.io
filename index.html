@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的GitHub网站</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .success-badge {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .info-card {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .feature-list li:before {
+            content: "✅ ";
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 GitHub Pages 部署成功！</h1>
+        <div class="success-badge">网站正在运行</div>
+        
+        <div class="info-card">
+            <h3>📋 部署信息</h3>
+            <ul class="feature-list">
+                <li>用户名：limengyang003</li>
+                <li>仓库名：limengyang003.github.io</li>
+                <li>平台：GitHub Pages</li>
+                <li>状态：✅ 运行中</li>
+                <li>SSL证书：✅ 已启用 HTTPS</li>
+            </ul>
+        </div>
+
+        <div class="info-card">
+            <h3>🛠️ 技术栈</h3>
+            <ul class="feature-list">
+                <li>HTML5 - 页面结构</li>
+                <li>CSS3 - 样式设计</li>
+                <li>GitHub Pages - 网站托管</li>
+                <li>全球CDN - 加速访问</li>
+            </ul>
+        </div>
+
+        <p>🕒 部署时间: <span id="currentTime"></span></p>
+        <button onclick="changeColor()">点击切换背景颜色</button>
+    </div>
+
+    <script>
+        // 显示当前时间
+        document.getElementById('currentTime').textContent = new Date().toLocaleString();
+        
+        // 点击交互效果
+        function changeColor() {
+            const colors = [
+                'linear-gradient(135deg, #667eea, #764ba2)',
+                'linear-gradient(135deg, #f093fb, #f5576c)',
+                'linear-gradient(135deg, #4facfe, #00f2fe)',
+                'linear-gradient(135deg, #43e97b, #38f9d7)'
+            ];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            document.body.style.background = randomColor;
+        }
+    </script>
+</body>
+</html>
